@@ -233,7 +233,7 @@ device = "/dev/ttyS0"
 serial = uart.UART(device, 115200)
 serial.set_received_callback(on_received)
 
-serial0.write_str("hello\r\n")
+serial.write_str("hello\r\n")
 print("sent hello")
 print("wait data")
 
