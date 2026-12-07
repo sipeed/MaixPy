@@ -123,6 +123,16 @@
                         "target":"_blank"
                     },
                     {
+                        "label": "Discord Sipeed Lab",
+                        "url": "https://discord.gg/V4sAZ9XWpN",
+                        "target":"_blank"
+                    },
+                    {
+                        "label": "Telegram Sipeed",
+                        "url": "https://t.me/sipeed",
+                        "target":"_blank"
+                    },
+                    {
                         "label": "<a>微信公众号</a><img src='/maixpy/static/image/wechat.png'>"
                     }
                 ]
@@ -134,7 +144,8 @@
                         "label": "电话: +86 0755-27808509"
                     },
                     {
-                        "label": "商业支持: support@sipeed.com"
+                        "label": "商业支持: support@sipeed.com",
+                        "url": "mailto:support@sipeed.com"
                     },
                     {
                         "label": "地址: 深圳市宝安区新湖路4008号蘅芳科技办公大厦A座-2101C"

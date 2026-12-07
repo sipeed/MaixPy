@@ -192,5 +192,5 @@ All files in this repository are under the terms of the [Apache License 2.0 Sipe
 * App sharing: [maixhub.com/app](https://maixhub.com/app)
 * Discussion: [maixhub.com/discussion](https://maixhub.com/discussion)
 * QQ group: 862340358
-* Telegram: [t.me/maixpy](https://t.me/maixpy)
+* Telegram: [t.me/sipeed](https://t.me/sipeed)
 * Github issues: [github.com/sipeed/maixpy/issues](https://github.com/sipeed/maixpy/issues)
