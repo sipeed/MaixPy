@@ -83,6 +83,7 @@ If you encounter any problems, please check the [FAQ](./faq.md) first. If you ca
    * **Project showcase**: Full build instructions are not required; focus on the project's creative idea and real-world result.
    * **Problem-solving experience**: Describe the problem, how you investigated it, and the solution that worked.
  * [MaixPy Official Forum](https://maixhub.com/discussion/maixpy) (for asking questions and discussion)
- * Telegram: [MaixPy](https://t.me/maixpy)
+ * Telegram: [Sipeed](https://t.me/sipeed)
+ * Discord: [Sipeed Lab](https://discord.gg/V4sAZ9XWpN)
  * MaixPy Source Code Issues: [MaixPy issue](https://github.com/sipeed/MaixPy/issues)
  * For business cooperation or bulk purchases, please contact support@sipeed.com.

@@ -154,7 +154,7 @@ while not app.need_exit():
 ### 自己生成模型
 
 如果内置和 MaixHub 都找不到你需要的分类数量，那就需要自己生成了，方法如下：
-> 如果你自己没有环境或能力完成，可以到 QQ 群 86234035 或者 [telegram](https://t.me/maixpy) 请求有能力的群友有偿帮忙转。
+> 如果你自己没有环境或能力完成，可以到 QQ 群 86234035 或者 [telegram](https://t.me/sipeed) 请求有能力的群友有偿帮忙转。
 
 提供了 docker 镜像，拉取镜像到本地运行即可生成任意分类的模型。
 * 首先保证能正常从 dockerhub 拉取镜像文件，最好设置代理，可以参考[docker 设置代理](https://neucrack.com/p/286)。
