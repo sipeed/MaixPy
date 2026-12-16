@@ -898,7 +898,8 @@ Compared to the limited NPU operator support and memory constraints of the previ
 | **Bilibili**| Search for `MaixCAM` or `MaixPy` on Bilibili |
 | **Discussion**| [maixhub.com/discussion](https://maixhub.com/discussion) |
 | **MaixPy issues**| [github.com/sipeed/MaixPy/issues](https://github.com/sipeed/MaixPy/issues) |
-| **Telegram**| [t.me/maixpy](https://t.me/maixpy) |
+| **Telegram**| [t.me/sipeed](https://t.me/sipeed) |
+| **Discord Sipeed Lab**| [discord.gg/V4sAZ9XWpN](https://discord.gg/V4sAZ9XWpN) |
 | **QQ Group**| 862340358 |
 
 </div>

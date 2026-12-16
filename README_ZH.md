@@ -191,5 +191,5 @@ MaixPy 不仅仅是一个 Python SDK，还有一个完整的生态系统，包�
 * 应用分享: [maixhub.com/app](https://maixhub.com/app)
 * 讨论: [maixhub.com/discussion](https://maixhub.com/discussion)
 * QQ 群: 862340358
-* Telegram: [t.me/maixpy](https://t.me/maixpy)
+* Telegram: [t.me/sipeed](https://t.me/sipeed)
 * Github issues: [github.com/sipeed/maixpy/issues](https://github.com/sipeed/maixpy/issues)

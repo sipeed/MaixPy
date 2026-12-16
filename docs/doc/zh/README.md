@@ -91,6 +91,7 @@ title: 快速开始
 * [MaixPy 官方论坛](https://maixhub.com/discussion/maixpy)（提问和交流）
 * QQ 群： （建议在 QQ 群提问前先发个帖，方便群友快速了解你需要了什么问题，复现过程是怎样的）
   * MaixPy (v4) AI 视觉交流大群: 862340358
-* Telegram: [MaixPy](https://t.me/maixpy)
+* Telegram: [Sipeed](https://t.me/sipeed)
+* Discord: [Sipeed Lab](https://discord.gg/V4sAZ9XWpN)
 * MaixPy 源码问题: [MaixPy issue](https://github.com/sipeed/MaixPy/issues)
 * 商业合作或批量购买请联系 support@sipeed.com 。

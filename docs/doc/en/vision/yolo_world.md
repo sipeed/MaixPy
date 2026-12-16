@@ -149,7 +149,7 @@ Download from [MaixHub model zoo](), the supported class num please refer to Mai
 
 If you need models for other categories, you need to generate them yourself.
 
-> If you don't have the environment or ability to do this, you can request help from other capable group members in QQ group 86234035 or [telegram](https://t.me/maixpy) for paid assistance.
+> If you don't have the environment or ability to do this, you can request help from other capable group members in QQ group 86234035 or [telegram](https://t.me/sipeed) for paid assistance.
 
 A Docker image is provided, and you can pull the image to run locally to generate models for any number of categories.
 * First, ensure you can successfully pull the image from Docker Hub, preferably with a proxy. Refer to [docker proxy setup](https://neucrack.com/p/286).
