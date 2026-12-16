@@ -35,34 +35,98 @@ def download_file(url, file_path, callback=lambda curr, total: False):
         return False, ""
     return True, ""
 
-def unzip_files(zip_path, out_dir, check_subdir=True):
-    '''
-        @check_subdir: bool, if true, check subdir, e.g.
-                    dataset.zip
-                        dataset/
-                                train/
-                                val/
-                    if set to True, will return out_dir is `out_dir/dataset` instead of `out_dir`
-    '''
-    try:
-        import zipfile
-        import os
+MODEL_ROOT = "/root/models/maixhub"
 
-        with zipfile.ZipFile(zip_path, "r") as z:
-            z.extractall(out_dir)
-    except Exception as e:
-        print(e)
-        return False, "Unzip failed"
-    if check_subdir:
-        files = os.listdir(out_dir)
-        files_valid = files.copy()
-        for f in files:
-            if f.startswith("."):
-                files_valid.remove(f)
-        sub_dir = os.path.join(out_dir, files_valid[0])
-        if len(files_valid) == 1 and os.path.isdir(sub_dir):
-            out_dir = sub_dir
-    return True, ""
+
+def model_directory(model_id):
+    import os
+
+    if type(model_id) not in (str, int):
+        raise ValueError("Invalid model ID")
+    name = str(model_id)
+    # IDs are single Linux path components. Preserve printable Unicode and
+    # spaces used by existing deployments without allowing path syntax.
+    if (not name.strip() or not name.isprintable() or len(name.encode("utf-8")) > 255
+            or name.startswith(".") or ".." in name or "/" in name or "\\" in name):
+        raise ValueError("Invalid model ID")
+    path = os.path.join(MODEL_ROOT, name)
+    if os.path.realpath(path) != path or os.path.islink(path):
+        raise ValueError("Invalid model directory")
+    return path
+
+
+def _install_entry(src, dst):
+    """Create a directory when src is None, otherwise replace a staged file."""
+    import os
+
+    # Pin each directory while descending. A link swapped in after preflight
+    # must never redirect a write, including the metadata update.
+    flags = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW
+    fd = os.open(MODEL_ROOT, flags)
+    try:
+        parts = os.path.relpath(dst, MODEL_ROOT).split(os.sep)
+        if any(part in ("", ".", "..") for part in parts):
+            raise ValueError("Invalid destination")
+        directories = parts if src is None else parts[:-1]
+        for component in directories:
+            try:
+                os.mkdir(component, dir_fd=fd)
+            except FileExistsError:
+                pass
+            child = os.open(component, flags, dir_fd=fd)
+            os.close(fd)
+            fd = child
+        if src is not None:
+            os.replace(src, parts[-1], dst_dir_fd=fd)
+    finally:
+        os.close(fd)
+
+
+def install_model(zip_path, info):
+    import json
+    import os
+    import stat
+    import tempfile
+    import zipfile
+
+    target = model_directory(info["id"])
+    os.makedirs(MODEL_ROOT, exist_ok=True)
+    # Never extract through existing model files or links. Stage on the same
+    # filesystem so replacing a file does not follow its previous inode.
+    with tempfile.TemporaryDirectory(dir=MODEL_ROOT) as stage:
+        with zipfile.ZipFile(zip_path) as archive:
+            members = archive.infolist()
+            if not any(not m.is_dir() for m in members):
+                raise ValueError("Empty model archive")
+            for member in members:
+                name = member.orig_filename
+                # ZipFile.extractall normalizes current-directory components.
+                parts = name.split("/")
+                if ("\\" in name or "\x00" in name or name.startswith("/")
+                        or ".." in parts
+                        or stat.S_ISLNK(member.external_attr >> 16)):
+                    raise ValueError("Invalid model archive entry")
+            archive.extractall(stage)
+        with open(os.path.join(stage, "model_info.json"), "w") as f:
+            json.dump({k: v for k, v in info.items() if k != "model"}, f)
+
+        # Validate every destination before updating an existing installation.
+        pending = []
+        for current, dirs, files in os.walk(stage):
+            dest = os.path.normpath(os.path.join(target, os.path.relpath(current, stage)))
+            if os.path.realpath(dest) != dest or (os.path.exists(dest) and not os.path.isdir(dest)):
+                raise ValueError("Invalid destination directory")
+            if not files and not dirs:
+                pending.append((None, dest))
+            for name in files:
+                path = os.path.join(dest, name)
+                if os.path.islink(path) or os.path.isdir(path):
+                    raise ValueError("Invalid destination file")
+                pending.append((os.path.join(current, name), path))
+        for src, dst in pending:
+            _install_entry(src, dst)
+    return target
+
 
 def remove_dir(path):
     try:

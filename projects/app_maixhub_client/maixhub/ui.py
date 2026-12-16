@@ -16,7 +16,7 @@ import json
 from .data_collect import upload_dataset, upload_heartbeat
 from .trans import tr, set_language
 from .params import Params
-from .utils import download_file, unzip_files, remove_dir, Audio, bytes_to_human
+from .utils import download_file, MODEL_ROOT, model_directory, install_model, remove_dir, Audio, bytes_to_human
 from .demos import load_model_info, load_saved_models, remove_mud_model
 from .widgets.list import UI_List
 
@@ -394,10 +394,16 @@ def frame_deploy(cam_size, dis_size):
         except Exception:
             return None, tr("Request server error")
         # check args
+        if not isinstance(res, dict):
+            return False, tr("Params error!")
         args = ["id", "model", "name"]
         for v in args:
             if v not in res:
                 return False, tr("Params error!")
+        try:
+            model_directory(res["id"])
+        except (ValueError, OSError):
+            return False, tr("Params error!")
         return res, ""
 
     while 1:
@@ -488,16 +494,13 @@ def frame_deploy(cam_size, dis_size):
             loading_str = tr("Unzip model") + " ..."
             dis_img.draw_rect(0, 150, dis_img.width(), image.string_size(loading_str)[1] + 20, color=image.COLOR_BLACK, thickness=-1)
             show_msg(dis_img, loading_str, dis_size, y=150, color=image.COLOR_WHITE)
-            model_dir = f'/root/models/maixhub/{res["id"]}'
-            ok, msg = unzip_files("model.zip", model_dir)
-            if not ok:
+            try:
+                model_dir = install_model("model.zip", res)
+            except Exception as e:
+                print("Model installation failed:", e)
                 status = "error"
                 err_msg = tr("Unzip Failed!")
                 continue
-            # save model info to model_info.json
-            with open(os.path.join(model_dir, "model_info.json"), "w") as f:
-                res.pop("model")
-                json.dump(res, f)
             model_init = False
             status = "run"
         elif status == "run":
@@ -530,7 +533,7 @@ def frame_deploy(cam_size, dis_size):
         elif status == "view_model":
             if not saved_models_info:
                 names = [tr("back")]
-                saved_models_info = load_saved_models("/root/models/maixhub")
+                saved_models_info = load_saved_models(MODEL_ROOT)
                 for model_info in saved_models_info:
                     names.append(f'{model_info["name"]} ({model_info["model_type"]})')
                 ui_model_list = UI_List(names, 20, 50, lines = 7, scale = 1.5, color_active = color_green)
